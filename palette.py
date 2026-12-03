@@ -1,4 +1,5 @@
 import numpy as np
+from sklearn.cluster import KMeans
 
 FABRIC_PALETTE = np.array([
     # Neutral colors
@@ -85,3 +86,39 @@ def closest_color(color, palette):
     distances= np.sum((palette-color)**2, axis=1)
     index=np.argmin(distances)
     return palette[index]
+
+def extract_palette(pieces, max_colors, alpha=6):
+    if not pieces:
+        raise ValueError("No quilt pieces found")
+    if max_colors < 1 or alpha < 0:
+        raise ValueError("Invalid color parameters")
+    
+    colors = np.array(
+        [i.color for i in pieces],
+        dtype = float
+    )
+    areas = np.array(
+        [i.width * i.height for i in pieces],
+        dtype = float
+    )
+    errors = np.array(
+        [i.error for i in pieces],
+        dtype = float
+    )
+    if errors.max()>0:
+        errors = errors /errors.max()
+        
+    weights = areas * (1+ alpha*errors)
+    n_clusters=min(
+        max_colors, len(np.unique(colors, axis=0))
+    )
+    kmeans= KMeans(
+        n_clusters=n_clusters,
+        random_state=42,
+        n_init=10
+    )
+    kmeans.fit(colors, sample_weight=weights)
+    return np.clip(
+        np.round(kmeans.cluster_centers_),
+        0,255
+    ).astype(int)

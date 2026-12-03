@@ -2,9 +2,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from image_process import load_image
 from quadtree import Node
-from palette import closest_color, FABRIC_PALETTE
 from svg import export_svg
-
+from palette import closest_color, extract_palette
 def draw_quilt(pieces, width, height,region):
     for i in pieces:
         rect= Rectangle(
@@ -31,19 +30,18 @@ if __name__ == "__main__":
     root = Node(0, 0, width, height, pixels)
     
     max_pieces=int(input("Enter maximum number of pieces:"))
-    
-    root.constraint(
-        max_pieces=max_pieces,
-        min_size=8
-    )
+    max_colors= int(input("Enter maximum number of colors:"))
+    root.constraint(max_pieces=max_pieces, min_size=8)
     
     leaves = root.pieces()
     print("Maximum allowed pieces:", max_pieces)
     print("Actual pieces:", len(leaves))
     assert len(leaves) <= max_pieces
-
+    
+    selected_palette = extract_palette(leaves, max_colors, alpha=6)
+    
     for i in leaves:
-        i.color = closest_color(i.color, FABRIC_PALETTE)
+        i.color = closest_color(i.color, selected_palette)
         
     export_svg(leaves, width, height, "quilt.svg")
     fig, axes = plt.subplots(1, 2, figsize=(12, 6))
