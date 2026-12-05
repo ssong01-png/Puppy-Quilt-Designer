@@ -1,82 +1,86 @@
 import numpy as np
-from sklearn.cluster import KMeans
 
 FABRIC_PALETTE = np.array([
     # Neutral colors
     [255, 255, 255],  # White
-    [245, 245, 245],  # Off White
-    [210, 208, 206],  # Light Gray
-    [150, 150, 150],  # Gray
-    [80, 80, 80],     # Dark Gray
-    [25, 25, 25],     # Black
+    [250, 249, 246],  # Off white
+    [224, 224, 224],  # Light gray
+    [192, 192, 192],  # Silver
+    [150, 150, 150],  # Medium gray
+    [100, 100, 100],  # Dark gray
+    [50, 50, 50],     # Charcoal
+    [0, 0, 0],        # Black
 
-    # Brown and Beige
-    [255, 240, 210],  # Cream
-    [198, 161, 126],  # Beige
+    # Cream and beige
+    [255, 248, 220],  # Cornsilk
+    [245, 245, 220],  # Beige
+    [250, 235, 215],  # Antique white
+    [245, 222, 179],  # Wheat
+    [232, 213, 183],  # Cream beige
     [210, 180, 140],  # Tan
-    [193, 143, 89],   # Camel
-    [150, 105, 75],   # Brown
-    [101, 67, 33],    # Chocolate
-    [48, 37, 34],     # Dark Brown
+    [195, 176, 145],  # Khaki
+    [184, 169, 154],  # Taupe
 
-    # Red and Pink
-    [255, 192, 203],  # Light Pink
-    [191, 56, 117],   # Pink
-    [229, 115, 139],  # Rose
-    [220, 50, 50],    # Red
-    [128, 30, 40],    # Dark Red
+    # Brown
+    [222, 184, 135],  # Burlywood
+    [193, 154, 107],  # Camel
+    [205, 133, 63],   # Peru
+    [184, 115, 51],   # Copper
+    [160, 82, 45],    # Sienna
+    [139, 90, 43],    # Medium brown
+    [101, 67, 33],    # Dark brown
+    [62, 39, 35],     # Espresso
 
-    # Yellow and Orange
-    [255, 244, 163],  # Light Yellow
-    [245, 212, 66],   # Yellow
-    [197, 160, 40],   # Mustard
-    [239, 140, 50],   # Orange
-    [188, 86, 36],    # Burnt Orange
+    # Red and pink
+    [255, 192, 203],  # Light pink
+    [244, 160, 181],  # Dusty pink
+    [255, 105, 180],  # Hot pink
+    [219, 112, 147],  # Rose
+    [250, 128, 114],  # Salmon
+    [255, 0, 0],      # Red
+    [178, 34, 34],    # Brick red
+    [128, 0, 0],      # Maroon
+
+    # Yellow and orange
+    [255, 250, 205],  # Light yellow
+    [255, 255, 0],    # Yellow
+    [255, 215, 0],    # Gold
+    [225, 173, 1],    # Mustard
+    [255, 218, 185],  # Peach
+    [255, 179, 71],   # Light orange
+    [255, 140, 0],    # Orange
+    [210, 105, 30],   # Burnt orange
 
     # Green
-    [181, 226, 202],  # Mint
-    [165, 201, 108],  # Light Green
-    [67, 135, 71],    # Green
-    [128, 128, 64],   # Olive
-    [34, 84, 61],     # Forest Green
-    [25, 60, 43],     # Dark Green
+    [208, 240, 192],  # Pale green
+    [144, 238, 144],  # Light green
+    [135, 169, 107],  # Sage green
+    [128, 128, 0],    # Olive
+    [107, 142, 35],   # Olive green
+    [34, 139, 34],    # Forest green
+    [0, 128, 0],      # Green
+    [0, 66, 37],      # Dark green
 
-    # Blue
-    [180, 216, 238],  # Light Blue
-    [114, 184, 229],  # Sky Blue
-    [50, 100, 180],   # Blue
-    [35, 54, 94],     # Navy
-    [64, 181, 173],   # Turquoise
-    [40, 109, 115],   # Teal
+    # Blue and cyan
+    [176, 224, 230],  # Powder blue
+    [135, 206, 235],  # Sky blue
+    [100, 149, 237],  # Cornflower blue
+    [64, 224, 208],   # Turquoise
+    [0, 128, 128],    # Teal
+    [70, 130, 180],   # Steel blue
+    [0, 0, 255],      # Blue
+    [0, 0, 128],      # Navy
 
     # Purple
-    [212, 194, 232],  # Lavender
-    [178, 148, 199],  # Lilac
-    [128, 84, 163],   # Purple
-    [75, 48, 94],     # Dark Purple
-    [113, 59, 98],     # Plum
-    
-    # Muted greens
-    [156, 175, 136],
-    [128, 157, 123],
-    [117, 139, 105],
-    [104, 140, 120],
-    [188, 203, 180],
-
-    # Warm neutrals
-    [238, 234, 229],
-    [185, 178, 170],
-    [163, 151, 137],
-    [227, 220, 208],
-    [205, 197, 186],
-
-    # Natural browns
-    [207, 182, 152],
-    [185, 154, 124],
-    [171, 128, 94],
-    [136, 95, 71],
-    [110, 81, 65],
-])
+    [230, 230, 250],  # Lavender
+    [216, 191, 216],  # Thistle
+    [200, 162, 200],  # Lilac
+    [186, 85, 211],   # Orchid
+    [147, 112, 219],  # Medium purple
+    [138, 43, 226],   # Blue violet
+    [128, 0, 128],    # Purple
+    [75, 0, 130]      # Indigo
+], dtype=np.uint8)
 
 
 def closest_color(color, palette):
@@ -85,40 +89,57 @@ def closest_color(color, palette):
     
     distances= np.sum((palette-color)**2, axis=1)
     index=np.argmin(distances)
-    return palette[index]
+    return palette[index].astype(np.uint8)
 
-def extract_palette(pieces, max_colors, alpha=6):
-    if not pieces:
-        raise ValueError("No quilt pieces found")
-    if max_colors < 1 or alpha < 0:
-        raise ValueError("Invalid color parameters")
-    
+
+def select_palette(pieces, palette, max_colors):
+    if not 1 <= max_colors <= len(palette):
+        raise ValueError("Invalid maximum number of colors")
+
+    palette = np.asarray(palette, dtype=float)
+
     colors = np.array(
-        [i.color for i in pieces],
-        dtype = float
+        [i.color for i in pieces], dtype=float
     )
+
     areas = np.array(
         [i.width * i.height for i in pieces],
-        dtype = float
+        dtype=float
     )
-    errors = np.array(
-        [i.error for i in pieces],
-        dtype = float
+
+    distances = np.sum(
+        (colors[:, None, :] - palette[None, :, :]) ** 2,
+        axis=2
     )
-    if errors.max()>0:
-        errors = errors /errors.max()
-        
-    weights = areas * (1+ alpha*errors)
-    n_clusters=min(
-        max_colors, len(np.unique(colors, axis=0))
-    )
-    kmeans= KMeans(
-        n_clusters=n_clusters,
-        random_state=42,
-        n_init=10
-    )
-    kmeans.fit(colors, sample_weight=weights)
-    return np.clip(
-        np.round(kmeans.cluster_centers_),
-        0,255
-    ).astype(int)
+
+    selected_indices = []
+
+    current_errors = np.full(len(pieces), np.inf)
+
+    for _ in range(max_colors):
+
+        best_index = None
+        best_error = np.inf
+
+        for j in range(len(palette)):
+
+            if j in selected_indices:
+                continue
+            
+            new_errors = np.minimum(
+                current_errors, distances[:, j]
+            )
+
+            total_error = np.sum(new_errors * areas)
+
+            if total_error < best_error:
+                best_error = total_error
+                best_index = j
+
+        selected_indices.append(best_index)
+
+        current_errors = np.minimum(
+            current_errors, distances[:, best_index]
+        )
+
+    return palette[selected_indices].astype(np.uint8)
