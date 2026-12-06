@@ -4,6 +4,8 @@ from image_process import load_image
 from quadtree import Node
 from svg import export_svg
 from palette import closest_color, FABRIC_PALETTE, select_palette
+from evaluation import evaluate
+
 def draw_quilt(pieces, width, height,region):
     for i in pieces:
         rect= Rectangle(
@@ -54,6 +56,9 @@ if __name__ == "__main__":
     # Color matching
     for i in leaves:
         i.color = closest_color(i.color, selected_palette)
+        
+    # Design evaluation
+    mse=evaluate(pixels, leaves)
 
     # Count actual colors
     unique_colors = set(tuple(map(int, i.color)) for i in leaves)
@@ -80,19 +85,15 @@ if __name__ == "__main__":
     export_svg(leaves, width, height, "quilt.svg")
 
     # Visualization
-    fig, axes = plt.subplots(1, 2, figsize=(12, 6))
-
-    # Original image
-    axes[0].imshow(pixels)
-    axes[0].set_title("Original Image")
-    axes[0].axis("off")
+    fig, axis = plt.subplots( figsize=(6, 6))
 
     # Quilt pattern
-    draw_quilt(leaves, width, height, axes[1])
+    draw_quilt(leaves, width, height, axis)
 
-    axes[1].set_title(
+    axis.set_title(
         f"Quilt Pattern ({len(leaves)} pieces, "
-        f"{len(unique_colors)} colors)"
+        f"{len(unique_colors)} colors)\n"
+        f"MSE: {mse:.2f}"
     )
 
     plt.tight_layout()
