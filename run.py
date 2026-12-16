@@ -1,4 +1,6 @@
 import matplotlib.pyplot as plt
+import csv
+from pathlib import Path
 from image_process import load_image
 from quadtree import Node
 from uniform import uniform_grid
@@ -6,6 +8,7 @@ from palette import FABRIC_PALETTE, select_palette, closest_color
 from visualization import draw_quilt
 from evaluation import evaluate
 from validation import validate
+
 
 if __name__ == "__main__":
     #image_path = input("Enter your path: ")
