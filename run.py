@@ -11,8 +11,8 @@ from validation import validate
 
 
 if __name__ == "__main__":
-    #image_path = input("Enter your path: ")
-    pixels = load_image("puppy.png")
+    image_path = input("Enter your path: ")
+    pixels = load_image(image_path)
     height, width= pixels.shape[:2]
     max_pieces= int(input("Enter maximum number of pieces: "))
     max_colors= int(input("Enter maximum number of colors: "))
@@ -69,5 +69,5 @@ if __name__ == "__main__":
     )
 
     plt.tight_layout()
-    plt.savefig("comparison.png", dpi=300)
+    plt.savefig(f"{Path(image_path).stem}_{max_pieces}_{max_colors}.png", dpi=300)
     plt.show()
